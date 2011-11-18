@@ -1,15 +1,44 @@
-An XMPP Framework in Objective-C for the Mac / iOS development community.
-
-<br/>
-**[Overview of the XMPP Framework](https://github.com/robbiehanson/CocoaLumberjack/wiki/IntroToFramework)**<br/>
-**[Getting started using XMPPFramework on Mac OS X](https://github.com/robbiehanson/XMPPFramework/wiki/GettingStarted_Mac)**<br/>
-**[Getting started using XMPPFramework on iOS](https://github.com/robbiehanson/XMPPFramework/wiki/GettingStarted_iOS)**<br/>
-**[Learn more about XMPPFramework](https://github.com/robbiehanson/XMPPFramework/wiki)**<br/>
-
-<br/>
-Can't find the answer to your question in any of the [wiki](https://github.com/robbiehanson/XMPPFramework/wiki) articles? Try the **[mailing list](http://groups.google.com/group/xmppframework)**.
-<br/>
-<br/>
-Love the project? Wanna buy me a coffee? (or a beer :D) [![donation](http://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/us/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=9395027)
 
 
+<table>
+  <tr>
+    <td>[[GettingStarted_iOS]]</td>
+    <td>Getting started using XMPPFramework in an iOS project.</td>
+  </tr>
+  <tr>
+    <td>[[GettingStarted_Mac]]</td>
+    <td>Getting started using XMPPFramework in a Mac OS X targeted application.</td>
+  </tr>
+  <tr>
+    <td>[[IntroToFramework]]</td>
+    <td>An overview of the various components in XMPPFramework.</td>
+  </tr>
+  <tr>
+    <td>[[FacebookChatHowTo]]</td>
+    <td>How-to implement Facebook Chat.</td>
+  </tr>
+  <tr>
+    <td>[[WorkingWithElements]]</td>
+    <td>How to work with IQ, Message, & Presence elements</td>
+  </tr>
+  <tr>
+    <td>[[MulticastDelegate]]</td>
+    <td>What is MulticastDelegate? Why is it used?</td>
+  </tr>
+  <tr>
+    <td>[[Threading]]</td>
+    <td>Threading architecture & thread safety.</td>
+  </tr>
+  <tr>
+    <td>[[WhatsNewInV3]]</td>
+    <td>What's new in version 3 of XMPP Framework.</td>
+  </tr>
+  <tr>
+    <td>[[ThirdPartyCode]]</td>
+    <td>A list of the framework's dependencies.</td>
+  </tr>
+  <tr>
+    <td>[[CompilingLibidn]]</td>
+    <td>If you prefer to compile your own version of libidn.</td>
+  </tr>
+</table>
