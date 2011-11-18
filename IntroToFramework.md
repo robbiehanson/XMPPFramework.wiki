@@ -14,7 +14,7 @@ Version 3 continued to build upon the modularization of the code base by making 
 
 ## Introduction
 
-&gt; Quick Note: This document serves to explain the architecture of the XMPPFramework. It assumes a minimal working knowledge of the xmpp protocol.
+> Quick Note: This document serves to explain the architecture of the XMPPFramework. It assumes a minimal working knowledge of the xmpp protocol.
 
 The framework is divided into 2 parts:
 
