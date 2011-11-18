@@ -23,7 +23,7 @@ The framework is divided into 2 parts:
 
 The xmpp core is the implementation of the xmpp specification ([RFC 3920](http://xmpp.org/rfcs/rfc3920.html)).
 
-&gt; Please do not confuse xmpp with chat. XMPP stands for &quot;eXtensible Messaging and Presence Protocol&quot;. It is a generic protocol that can be used for many purposes. In fact, there are companies currently using this framework for things such as home automation and delivering code blue alarms to nurses in a hospital.
+> Please do not confuse xmpp with chat. XMPP stands for "eXtensible Messaging and Presence Protocol". It is a generic protocol that can be used for many purposes. In fact, there are companies currently using this framework for things such as home automation and delivering code blue alarms to nurses in a hospital.
 
 The extensions include things such as roster support, automatic reconnect, and various implementations of xmpp extensions ([XEP&#39;s](http://xmpp.org/extensions/)).
 
@@ -67,7 +67,7 @@ XMPPElement extends NSXMLElement, so you have the entire NSXML foundation with w
 In addition to the NSXML foundation, there is a [NSXMLElement+XMPP](http://code.google.com/p/xmppframework/source/browse/Categories/NSXMLElement+XMPP.h) category provided by the framework. This category provides various convenient methods to make your code more concise and readable. For example:
 
 ```objective-c
-[element attributeIntValueForName:@&quot;age&quot;];
+[element attributeIntValueForName:@"age"];
 ```
 
 For more information, please see the [[Working With Elements | WorkingWithElements]] page.
@@ -86,21 +86,21 @@ The configuration of an xmpp stream instance can be divided into multiple parts:
 
 For most people, this involves only a single step - set the myJID property of the stream. For example:
 ```objective-c
-xmppStream.myJID = [XMPPJID jidWithString:@&quot;user@gmail.com&quot;];
+xmppStream.myJID = [XMPPJID jidWithString:@"user@gmail.com"];
 ```
 
 The xmpp stream will figure out the rest by following the XMPP RFC. This involves doing an SRV lookup for \_xmpp-client.\_tcp.domain. In the example above, using gmail, the google servers will likely return something like &quot;talk.google.com&quot;, and the xmpp stream will then connect to that server. If the SRV lookup fails, then the xmpp stream will simply connect to the JID&#39;s domain.
 
 If you know you are connecting to an xmpp server that doesn&#39;t have xmpp SRV records, you can tell the xmpp stream to skip the SRV lookup by specifying the hostName. For example:
 ```objective-c
-xmppStream.myJID = [XMPPJID jidWithString:@&quot;user@myCompany.com&quot;];
-xmppStream.hostName = @&quot;myCompany.com&quot;;
+xmppStream.myJID = [XMPPJID jidWithString:@"user@myCompany.com"];
+xmppStream.hostName = @"myCompany.com";
 ```
 
 The hostname also comes in handy when you&#39;re using a development xmpp server. Perhaps the server is only available on the local network, or doesn&#39;t have a DNS address, etc. For example:
 ```objective-c
-xmppStream.myJID = [XMPPJID jidWithString:@&quot;user@dev1.myCompany.com&quot;];
-xmppStream.hostName = @&quot;192.168.2.27&quot;;
+xmppStream.myJID = [XMPPJID jidWithString:@"user@dev1.myCompany.com"];
+xmppStream.hostName = @"192.168.2.27";
 ```
 
 Another optional property is the hostPort. By default, and as per the xmpp specifications, almost all servers run on port 5222. However, if your server is running on a different port, you can set the hostPort property.
@@ -146,7 +146,7 @@ xmppReconnect = [[XMPPReconnect alloc] init];
 
 [xmppReconnect addDelegate:self delegateQueue:dispatch_get_main_queue()];
 
-// And that&#39;s all that is needed.
+// And that's all that is needed.
 // The module will receive any delegate methods it needs automatically
 // from the xmpp stream, and will continue to do its thing unless you deactivate it.
 ```
@@ -156,9 +156,9 @@ xmppReconnect = [[XMPPReconnect alloc] init];
 When you&#39;re ready, you can start the connection process:
 ```objective-c
 NSError *error = nil;
-if (![xmppStream connect:&amp;error])
+if (![xmppStream connect:&error])
 {
-    NSLog(@&quot;Oops, I probably forgot something: %@&quot;, error);
+    NSLog(@"Oops, I probably forgot something: %@", error);
 }
 ```
 
@@ -235,8 +235,8 @@ static const int xmppLogLevel = XMPP_LOG_LEVEL_INFO | XMPP_LOG_FLAG_SEND_RECV;
 
 Recall that the goal of all this logging is to put **YOU** in control of what gets logged and where those log statements go. This means that you&#39;ll need to configure the lumberjack framework when your application starts up. For starters, you can do something as simple as this in your AppDelegate:
 ```objective-c
-#import &quot;DDLog.h&quot;
-#import &quot;DDTTYLogger.h&quot;
+#import "DDLog.h"
+#import "DDTTYLogger.h"
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
