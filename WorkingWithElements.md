@@ -6,7 +6,8 @@ The 3 primary XMPP elements (IQ, Message, & Presence) all extend the XMPPElement
 
 [Apple's documentation for NSXMLElement](http://developer.apple.com/mac/library/documentation/cocoa/reference/Foundation/Classes/NSXMLElement_Class/Reference/Reference.html)
 
-NSXMLElement extends NSXMLNode. [Apple's documentation for NSXMLNode](http://developer.apple.com/mac/library/documentation/cocoa/reference/Foundation/Classes/NSXMLNode_Class/Reference/Reference.html)
+NSXMLElement extends NSXMLNode.<br/>
+[Apple's documentation for NSXMLNode](http://developer.apple.com/mac/library/documentation/cocoa/reference/Foundation/Classes/NSXMLNode_Class/Reference/Reference.html)
 
 With these powerful XML libraries, you should have everything you need to quickly extract information from any XML element.
 
