@@ -180,13 +180,13 @@ After all the connection handshaking has completed, the xmppStreamDidConnect: de
 
 There were several goals for logging throughout the xmpp framework:
 
-- **It must support several log levels.**&lt;br/&gt;
+- **It must support several log levels.** <br/>
   Not all log messages have the same priority. Some are about errors, while others are just informational. Levels help developers keep their log messages intact, with the ability to turn them on and off without any difficulty.
 
-- **It must be configurable on a per-file basis.**&lt;br/&gt;
+- **It must be configurable on a per-file basis.** <br/>
   A global log level doesn&#39;t cut it when the framework consists of so many files. Plus debugging an issue often means developers only want to see log statements from a few files.
 
-- **It must be configurable to the end user.**&lt;br/&gt;
+- **It must be configurable to the end user.** <br/>
   Users of the xmpp framework need full control over what ultimately happens concerning the log statements. And users have very different needs. Some want log statements to go to a file. Others may want log statements to go to a database. Or maybe they need to direct log statements to different places depending on whether the log statement is coming from their app or the xmpp framework.
 
 I have worked with many clients over the years, and I see the same problem concerning 3rd party frameworks occurring over and over again. The 3rd party library comes scattered with NSLog statements, which ultimately require the user to go through the library commenting out the NSLog statements, or converting them to some primitive custom macro version.
