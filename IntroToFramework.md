@@ -60,9 +60,9 @@ XMPPInternal is just internal stuff related to the core and various advanced low
 
 XMPPElement extends NSXMLElement, so you have the entire NSXML foundation with which to inspect any xml element.
 
--   XMPPIQ -\&gt; XMPPElement -\&gt; NSXMLElement -\&gt; NSXMLNode -\&gt; NSObject
--   XMPPMessage -\&gt; XMPPElement -\&gt; NSXMLElement -\&gt; NSXMLNode -\&gt; NSObject
--   XMPPPresence -\&gt; XMPPElement -\&gt; NSXMLElement -\&gt; NSXMLNode -\&gt; NSObject
+-   XMPPIQ -> XMPPElement -> NSXMLElement -> NSXMLNode -> NSObject
+-   XMPPMessage -> XMPPElement -> NSXMLElement -> NSXMLNode -> NSObject
+-   XMPPPresence -> XMPPElement -> NSXMLElement -> NSXMLNode -> NSObject
 
 In addition to the NSXML foundation, there is a [NSXMLElement+XMPP](http://code.google.com/p/xmppframework/source/browse/Categories/NSXMLElement+XMPP.h) category provided by the framework. This category provides various convenient methods to make your code more concise and readable. For example:
 
