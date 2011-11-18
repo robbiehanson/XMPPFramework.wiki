@@ -220,11 +220,11 @@ static const int xmppLogLevel = XMPP_LOG_LEVEL_WARN | XMPP_LOG_FLAG_TRACE;
 
 In terms of code, this means
 ```objective-c
-XMPPLogTrace(); // Enabled - Will spit out &quot;&lt;FileName&gt;: &lt;MethodName&gt;
-XMPPLogError(@&quot;I will get logged&quot;);
-XMPPLogWarn(@&quot;I will get logged&quot;);
-XMPPLogInfo(@&quot;I will NOT get logged&quot;);
-XMPPLogVerbose(@&quot;I will NOT get logged&quot;);
+XMPPLogTrace(); // Enabled - Will spit out "<FileName>: <MethodName>"
+XMPPLogError(@"I will get logged");
+XMPPLogWarn(@"I will get logged");
+XMPPLogInfo(@"I will NOT get logged");
+XMPPLogVerbose(@"I will NOT get logged");
 ```
 
 In addition to this, XMPPStream has an option which enables you to see the raw XML that is being sent / received. You can turn it on in XMPPStream.m like so:
