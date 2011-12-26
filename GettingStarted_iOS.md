@@ -83,6 +83,10 @@ Keep in mind that various optional extensions may have other requirements. For e
 
 Then one can deduce that they'll need to add the SystemConfiguration framework to their project.
 
+## Automatic Reference Counting (ARC)
+
+The latest versions of XMPPFramework use ARC. If you're not using ARC in your project, learn how to properly flag the XMPPFramework files as ARC in your Xcode project on the [[ARC]] page.
+
 ## Questions
 
 If you have questions concerning XMPPFramework, feel free to make use of the [XMPPFramework Mailing List](http://groups.google.com/group/xmppframework).
