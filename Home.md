@@ -1,5 +1,4 @@
 
-
 <table>
   <tr>
     <td>[[GettingStarted_iOS]]</td>
@@ -8,6 +7,10 @@
   <tr>
     <td>[[GettingStarted_Mac]]</td>
     <td>Getting started using XMPPFramework in a Mac OS X targeted application.</td>
+  </tr>
+  <tr>
+    <td>[[ARC]]</td>
+    <td>Supporting ARC files in a non-ARC project.</td>
   </tr>
   <tr>
     <td>[[IntroToFramework]]</td>
