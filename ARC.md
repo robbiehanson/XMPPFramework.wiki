@@ -8,7 +8,7 @@ If you've already adopted ARC, then you can just drop in XMPPFramework and go. I
 
 ## Older Non-ARC versions of XMPPFramework
 
-The project was converted to ARC in version X.Y. So if you're lazy, or you're unable to adapt the ARC versions due to requirements, then you can grab the latest X.Y.Z release.
+The project was converted to ARC in version 3.3. So if you're lazy, or you're unable to adapt the ARC versions due to requirements, then you can grab the latest 3.2.X release.
 
 ## Supporting ARC versions of XMPPFramework in Non-ARC projects
 
