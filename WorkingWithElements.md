@@ -55,7 +55,7 @@ Here's an example of how you might add a "mood" method to the XMPPMessage class:
 
 - (NSString *)mood
 {
-    return [[message elementForName:@"mood"] stringValue];
+    return [[self elementForName:@"mood"] stringValue];
 }
 
 @end
