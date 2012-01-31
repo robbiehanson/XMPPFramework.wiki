@@ -16,12 +16,13 @@ _(We are moving towards a more structured repository with tagging. But bear with
 
 ## Step 2
 
-The framework has several dependencies. The dependencies are all located within the Vendor folder. We are going to walk through each dependency step-by-step, ensuring your project complies at the end of each step.
+The framework has several dependencies. You do NOT have to git clone them separately. They are all included when you clone XMPPFramework, within the Vendor folder. We are going to walk through each dependency step-by-step, ensuring your project complies at the end of each step.
 
 The first dependency is [CocoaLumberjack](https://github.com/robbiehanson/CocoaLumberjack). This is the logging framework used throughout the project.<br/>
 <br/>
 _(More information about this logging framework can be found on the [[Intro to XMPPFramework | IntroToFramework]] page. Plus there is a ton of documentation available on Lumberjack's project page.)_
 
+(_You don't need to separately clone CocoaLumberjack. It's included in the Vendor folder when you clone XMPPFramework._)
 Copy Vendor/CocoaLumberjack into your project, and add to your Xcode project.
 
 Lumberjack doesn't have any sub-dependencies or special required frameworks.
@@ -32,6 +33,7 @@ Ensure your project compiles.
 
 The second dependency is [CocoaAsyncSocket](http://code.google.com/p/cocoaasyncsocket/). This is the low-level networking code used by the framework.
 
+(_You don't need to separately clone CocoaAsyncSocket. It's included in the Vendor folder when you clone XMPPFramework._)
 Copy Vendor/CocoaAsyncSocket into your project, and add to your Xcode project.
 
 This dependency requires you to add Apple's CFNetwork framework to your project. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select CFNetwork from drop down list*)
@@ -42,6 +44,7 @@ Ensure your project compiles.
 
 The third dependency is [KissXML](https://github.com/robbiehanson/KissXML). Since Apple did not include the NSXML classes in iOS (NSXMLDocument, NSXMLElement, NSXMLNode), we use KissXML as a drop in replacement.
 
+(_You don't need to separately clone KissXML. It's included in the Vendor folder when you clone XMPPFramework._)
 Copy Vendor/KissXML into your project, and add to your Xcode project.
 
 KissXML uses libxml2 internally. Follow these [detailed instructions](https://github.com/robbiehanson/KissXML/wiki/GettingStarted) (with pictures) explaining how to properly add libxml2 to your Xcode project. After you have done so, ensure your project compiles.
