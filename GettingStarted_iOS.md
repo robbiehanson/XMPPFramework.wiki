@@ -77,6 +77,10 @@ Ensure your project compiles.
 
 And now you're ready to start using XMPPFramework in your project. The [[Intro to XMPPFramework | IntroToFramework]] page explains how to do this.
 
+##Common Installation Problems
+
+In XCode 4.2.1 (and perhaps other versions), following these directions will allow a bare bones project to compile.  However, upon importing an XMPPFramework class, such as by calling '#import XMPP.h' will cause XCode to show an error 'XMPP.h' not found. It appears that XCode is not finding any of the XMPPFramework files. Updating the header search paths in the build settings of the target with $(SRCROOT) should cause XCode to see the framework files and enables successful compilation. However, using an XMPPFramework class such as XMPPIQ *iq = [[XMPPIQ alloc]init]; will cause a Mach-O linker error. 
+
 ## Extensions
 
 Keep in mind that various optional extensions may have other requirements. For example, core data storage classes are obviously going to require the CoreData framework. If you add an optional extension to your project, and you get linker errors, then take a look at the various \#imports in the header and implementation files within the extension that you added. If you see something like this:
