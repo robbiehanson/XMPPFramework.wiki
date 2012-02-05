@@ -79,7 +79,11 @@ And now you're ready to start using XMPPFramework in your project. The [[Intro t
 
 ##Common Installation Problems
 
-In XCode 4.2.1 (and perhaps other versions), following these directions will allow a bare bones project to compile.  However, upon importing an XMPPFramework class, such as by calling '#import XMPP.h' will cause XCode to show an error 'XMPP.h' not found. It appears that XCode is not finding any of the XMPPFramework files. Updating the header search paths in the build settings of the target with $(SRCROOT) should cause XCode to see the framework files and enables successful compilation. However, instantiating an XMPPFramework class (for example, inside viewDidLoad, trying to create an XMPPMessage object) will cause a Mach-O linker error. It is not widely known what the fix is.
+In XCode 4.2.1 (and perhaps other versions), following these directions will allow a bare bones project to compile.  However, upon importing an XMPPFramework class, such as by calling '#import XMPP.h' will cause XCode to show an error 'XMPP.h' not found. It appears that XCode is not finding any of the XMPPFramework files. 
+
+The fix for this is to make sure that you DID NOT just drag and drop the XMPPFramework files into your project. Notice in this wiki is says to copy the files into your project folder, and then add the files into your project.  So, if your XCode project is called XMPPTest, there will be an XMPPTest folder wherever you created your project, as in /Users/johndoe/XMPPTest.  Taking step 2 for example, you need to press the "option" key and drag the folder titled "CocoaLumberjack" into /Users/johndoe/XMPPTest.  THEN you can drag the "CocoaLumberjack" folder inside /Users/johndoe/XMPPTest into your actual XCode project.  When you do, you should be sure to check the box "Copy items into destination's group folder (if needed) and select the radio button "Create folder references for any added folders".  You should make sure that the checkboxes inside the "Add to targets" box are checked.
+
+If you do not do this, XMPPFramework will not be functional.
 
 
 ## Extensions
