@@ -79,7 +79,7 @@ And now you're ready to start using XMPPFramework in your project. The [[Intro t
 
 ##Common Installation Problems
 
-In XCode 4.2.1 (and perhaps other versions), following these directions will allow a bare bones project to compile.  However, upon importing an XMPPFramework class, such as by calling '#import XMPP.h' will cause XCode to show an error 'XMPP.h' not found. It appears that XCode is not finding any of the XMPPFramework files. Updating the header search paths in the build settings of the target with $(SRCROOT) should cause XCode to see the framework files and enables successful compilation. However, using an XMPPFramework class such as XMPPIQ *iq = [[XMPPIQ alloc]init]; will cause a Mach-O linker error. 
+
 
 ## Extensions
 
