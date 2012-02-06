@@ -87,6 +87,9 @@ The fix for this is to make sure that you DID NOT just drag and drop the XMPPFra
 
 If you do not do this, XMPPFramework will not be functional.
 
+In some cases, you may need to also add the file libxml2 by clicking on your target->build phases-> click on the "+" sign -> libxml2.dylib
+
+
 
 ## Extensions
 
