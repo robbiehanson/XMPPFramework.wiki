@@ -40,6 +40,8 @@ This dependency uses Manual Retain/Release, unlike the rest of the framework. (*
 
 This dependency requires you to add Apple's CFNetwork framework to your project. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select CFNetwork from drop down list*)
 
+This dependency also requires Apple's Security framework. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select Security from drop down list*)
+
 Ensure your project compiles.
 
 ## Step 4
