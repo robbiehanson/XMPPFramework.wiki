@@ -20,6 +20,7 @@ Now, there are literally hundreds of extensions to XMPP. ([Official List](http:/
 You write an application called "political debate", and your users want to be able to express their mood with each chat message they send. The mood will be reflected in other people's chat window by the background color of the chat bubble. This way, when the debate participants start to get heated up, their chat bubbles start to get red. It's **the** biggest feature request for version 2.0. So how do you implement it?
 
 Very easily! You recall that with XMPP, you can add any custom elements you want to a message. So you add something like this:
+
 ```xml
 <message to="group_chat@political_debate.com/obama_healthcare">
     <body>I disagree with you sir!</body>
