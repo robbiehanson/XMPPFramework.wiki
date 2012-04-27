@@ -178,7 +178,7 @@ We're running in **dispatch\_queue\_a**, while the delegate is running in **disp
 
 The code sample below are a little more complex than the typical one-liner for delegate methods without a return type. But in return for the additional complexity, we get massive parallelization throughout the framework. (And return variables aren't very common.)
 
-### Implementing the ANY multicast delegate pattern
+### Implementing the multicast delegate return pattern
 
 ```objective-c
 // Delegate rules:
@@ -186,14 +186,9 @@ The code sample below are a little more complex than the typical one-liner for d
 // If ANY of the delegates return NO, then the result is NO.
 // Otherwise the result is YES.
 
-GCDMulticastDelegateEnumerator *delegateEnumerator = [multicastDelegate delegateEnumerator];
-
-id del;
-dispatch_queue_t dq;
-
 SEL selector = @selector(worker:shouldPerformSubTask:);
 
-NSUInteger delegateCount = [delegateEnumerator countForSelector:selector];
+NSUInteger delegateCount = [multicastDelegate countForSelector:selector];
 if (delegateCount == 0)
 {
     // No delegates implement the selector - default is YES
@@ -202,9 +197,14 @@ if (delegateCount == 0)
 else
 {
     // Query the delegate(s)
+    GCDMulticastDelegateEnumerator *delegateEnumerator = [multicastDelegate delegateEnumerator];
+
     dispatch_semaphore_t delSemaphore = dispatch_semaphore_create(0);
     dispatch_group_t delGroup = dispatch_group_create();
     
+    id del;
+    dispatch_queue_t dq;
+
     while ([delegateEnumerator getNextDelegate:&del delegateQueue:&dq forSelector:selector])
     {
         dispatch_group_async(delGroup, dq, ^{ @autoreleasepool {
@@ -219,6 +219,7 @@ else
     dispatch_queue_t concurrentQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0);
     dispatch_async(concurrentQueue, ^{ @autoreleasepool {
         
+        // Wait for the delegates to finish
         dispatch_group_wait(delGroup, DISPATCH_TIME_FOREVER);
         
         // What was the delegate response?
@@ -233,3 +234,4 @@ else
     }});
 }
 ```
+
