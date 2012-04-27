@@ -1,4 +1,6 @@
-What is MulticastDelegate? Why is it used?
+* **What is a "multicast delegate"?**
+* **Why is it used?**
+* **And why not a normal delegate or notifications?**
 
 ## Introduction
 
@@ -158,28 +160,31 @@ It's that simple. The multicast delegate invoke all the delegates, each on their
 
 ## What about return variables?
 
-First is the theoretical question: How to handle varying responses?<br/>
-For example, if we had a delegate method defined as so:
+First the theoretical question: How to handle varying responses?<br/>
+For example, consider the following delegate method:
 ```objective-c
 - (BOOL)worker:(Worker *)sender shouldPerformSubTask:(id)subtask;
 ```
 
-If there are 3 delegates, and 2 return YES while 1 returns NO, how do we handle it? Well obviously it depends on the situation. In this situation, if any of our delegates say NO, then we shouldn't perform the subtask.
+If there are 3 delegates, and 2 return YES while 1 returns NO, how do we handle it?
+
+It becomes clear that the correct functionality depends on the situation. In this particular situation, if ANY of our delegates say NO, then we shouldn't perform the subtask.
 
 Second is the technical question: How do I implement it?
 
-Each "item" in the MulticastDelegate list contains both a delegate and the associated dispatch_queue that the delegate is to be invoked on. So we iterate through the list, but... we don't want to dispatch_sync or otherwise block our queue. Why not?
+Each "node" in the GCDMulticastDelegate list contains both a delegate and the associated dispatch_queue that the delegate is to be invoked on. So we iterate through the list, but... we don't want to dispatch_sync or otherwise block our queue. Why not?
 
-We're running in dispatch\_queue\_**a**, while the delegate is running in dispatch\_queue\_**b**. So if we block via something like dispatch_sync(dispatch_block_b, block), and dispatch_block_b is blocking on us (maybe by accessing some property of ours), we get a deadlock.
+We're running in **dispatch\_queue\_a**, while the delegate is running in **dispatch\_queue\_b**. So if we block via something like dispatch_sync(dispatch_block_b, block), and dispatch_block_b is blocking on us (maybe by accessing some property of ours), we get a **deadlock**.
 
-The code below is a little more complex than the typical one-liner for delegate methods without a return type. But in return for the additional complexity, we get massive parallelization throughout the framework. (And return variables aren't very common.)
+The code sample below are a little more complex than the typical one-liner for delegate methods without a return type. But in return for the additional complexity, we get massive parallelization throughout the framework. (And return variables aren't very common.)
+
+### Implementing the ANY multicast delegate pattern
 
 ```objective-c
 // Delegate rules:
 // 
-// If ALL of the delegates return YES, then the result is YES.
 // If ANY of the delegates return NO, then the result is NO.
-// If there are no delegates, the default answer is YES.
+// Otherwise the result is YES.
 
 GCDMulticastDelegateEnumerator *delegateEnumerator = [multicastDelegate delegateEnumerator];
 
@@ -189,39 +194,42 @@ dispatch_queue_t dq;
 SEL selector = @selector(worker:shouldPerformSubTask:);
 
 NSUInteger delegateCount = [delegateEnumerator countForSelector:selector];
-
-dispatch_semaphore_t delSemaphore = dispatch_semaphore_create(0);
-dispatch_group_t delGroup = dispatch_group_create();
-
-while ([delegateEnumerator getNextDelegate:&del delegateQueue:&dq forSelector:selector])
+if (delegateCount == 0)
 {
-    dispatch_group_async(delGroup, dq, ^{ @autoreleasepool {
-        
-        if (![del worker:self shouldPerformSubTask:subtask])
-        {
-            dispatch_semaphore_signal(delSemaphore);
-        }
-    }});
+    // No delegates implement the selector - default is YES
+    [self continuePerformSubTask:YES];
 }
-
-dispatch_queue_t concurrentQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0);
-dispatch_async(concurrentQueue, ^{ @autoreleasepool {
-
-    dispatch_group_wait(delGroup, DISPATCH_TIME_FOREVER);
-
-    // What was the delegate response?
-    BOOL shouldPerformSubTask;
-    if (delegateCount == 0)
-        shouldPerformSubTask = YES;
-    else
-        shouldPerformSubTask = (dispatch_semaphore_wait(delSemaphore, DISPATCH_TIME_NOW) != 0);
-
-    dispatch_async(ourQueue, ^{ @autoreleasepool {
-        if (shouldPerformSubTask)
-            // ...
+else
+{
+    // Query the delegate(s)
+    dispatch_semaphore_t delSemaphore = dispatch_semaphore_create(0);
+    dispatch_group_t delGroup = dispatch_group_create();
+    
+    while ([delegateEnumerator getNextDelegate:&del delegateQueue:&dq forSelector:selector])
+    {
+        dispatch_group_async(delGroup, dq, ^{ @autoreleasepool {
+            
+            if (![del worker:self shouldPerformSubTask:subtask])
+            {
+                dispatch_semaphore_signal(delSemaphore);
+            }
+        }});
+    }
+    
+    dispatch_queue_t concurrentQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0);
+    dispatch_async(concurrentQueue, ^{ @autoreleasepool {
+        
+        dispatch_group_wait(delGroup, DISPATCH_TIME_FOREVER);
+        
+        // What was the delegate response?
+        BOOL shouldPerformSubTask = (dispatch_semaphore_wait(delSemaphore, DISPATCH_TIME_NOW) != 0);
+        
+        dispatch_async(ourQueue, ^{ @autoreleasepool {
+            [self continuePerformSubTask:shouldPerformSubTask];
+        }});
 
         dispatch_release(delSemaphore);
         dispatch_release(delGroup);
     }});
-}});
+}
 ```
