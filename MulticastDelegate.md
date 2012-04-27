@@ -72,7 +72,7 @@ Notification pros:
 Notification cons:
 
 -   Annoying to register for multiple callbacks
--   Exteremely annoying to extract parameters from a dictionary
+-   Extremely annoying to extract parameters from a dictionary
 -   Impossible to use when a return variable is needed
 
 ## What are the requirements for XMPPFramework?
@@ -81,48 +81,43 @@ Notification cons:
      Consider something as simple as a message. There might be multiple listeners such as a chat window, a history logger, and a pop-up notification system.
 
 2. **The xmpp framework must be easily extensible.** <br/>
-    It should be able to support the large number of XEP's, as well as any custom xmpp protocol developers wish to implement on top of it. In other words, whatever solution we pick should be easy to use on both the broadcasting side and the listener side.
+    It should be able to support the large number of [XEP's](http://xmpp.org/xmpp-protocols/xmpp-extensions/), as well as any custom xmpp protocol developers wish to implement on top of it. In other words, whatever solution we pick should be easy to use on both the broadcasting side and the listener side.
 
 3. **The system we choose must support return variables.** <br/>
     A perfect example is the IQ processing mandate of the XMPP RFC. If a client receives an IQ of type 'get' or 'set', and doesn't know how to process it, it MUST return an IQ of type 'error'. This must work properly in the face of multiple plugins.
 
-So it would seem that neither the delegate nor notification pattern exactly fit our requirements. And thus we created the MulticastDelegate class.
+4. **The system we choose must help maintain thread-safety** <br/>
+    The xmpp framework is massively parallel. Socket IO, xml parsing, xmpp stanza routing, modules, disk IO, and delegates can all run in their own GCD queue, which on a multicore device may mean many tasks are running simultaneously on different threads. The system shouldn't make us jump through hoops to maintain parallelism and thread-safety.
 
-## How does it work?
+So it would seem that neither the delegate nor notification pattern exactly fit our requirements. And thus we created the GCDMulticastDelegate class.
 
-It's very simple. In order to use a multicast delegate, as a broadcaster, you simply create an instance of it:
+## What's it look like?
+
+It's very simple. As a client, you simply do something like this:
 ```objective-c
-multicastDelegate = [[MulticastDelegate alloc] init];
-```
+// Add myself as a delegate, and tell xmppStream to invoke my delegate methods on the main thread
+[xmppStream addDelegate:self delegateQueue:dispatch_get_main_queue()];
 
-And then add methods that allow others to add/remove themselves from the delegate list:
-```objective-c
-- (void)addDelegate:(id)delegate
+// Then just implement whatever delegate methods you need like normal
+- (void)xmppStream:(XMPPStream *)sender didReceiveMessage:(XMPPMessage *)message
 {
-  [multicastDelegate addDelegate:delegate];
-}
-
-- (void)removeDelegate:(id)delegate
-{
-  [multicastDelegate removeDelegate:delegate];
+   ...
 }
 ```
 
-And then when you want to issue a delegate method, to all the registered delegates, you can simply do this:
+And that's all there is to it! As you can see, it's very similar to the traditional delegate pattern, but is extended to allow you to specify thread-specific information.
+
+And if you later decide that you'd like to move some of your processing off the main thread? Well, that' super easy too:
+
 ```objective-c
-[multicastDelegate worker:self didFinishSubTask:subtask inDuration:elapsed];
+// Handle most stuff on the main thread
+[xmppStream addDelegate:self delegateQueue:dispatch_get_main_queue()];
+
+// But do that one slow thing on a background queue so it doesn't slow down the UI anymore
+[xmppStream addDelegate:bgProcessor delegateQueue:bgProcessorQueue];
 ```
 
-It's that simple. The multicast delegate invoke all the delegates, each on their associated dispatch_queue via a dispatch_async() call.
-
-And as a listener, it's almost exactly like using the regular delegate pattern:
-```objective-c
-[worker addDelegate:self];
-
-- (void)worker:(Worker *)sender didFinishSubTask:(id)subtask inDuration:(NSTimeInterval)elapsed
-{
-}
-```
+In an environment such as the iPhone, this becomes a very powerful tool for maintaining the performance of your app.
 
 ## I don't wanna...
 
@@ -130,22 +125,36 @@ MulticastDelegate is used in XMPPStream because it is the right tool for the job
 
 A word of caution:
 
-MulticastDelegate is a new paradigm for many developers. I understand that sometimes new = scary, and you may be tempted to ignore it simply because its new or because you don't fully understand it right now. But believe me when I say that we didn't invent MulticastDelegate because we thought it would be cool to create a new paradigm. We did it out of necessity. We did it because it was the best solution to the problem. So give it a try and I think you'll be pleasantly surprised.
+MulticastDelegate is a new paradigm for many developers. I understand that sometimes **new = scary**, and you may be tempted to ignore it simply because its new or because you don't fully understand it right now. But believe me when I say that we didn't invent GCDMulticastDelegate because we thought it would be cool to create a new paradigm. We did it out of necessity. We did it because it was the best solution to the problem. So give it a try and I think you'll be pleasantly surprised.
 
-## How do I declare a multicast delegate in my header file?
+## How would I use it in my own plugin?
 
-Well you could simply declare it as an id:
+In order to use a multicast delegate, **as a broadcaster**, you would declare it and initialize it like:
 ```objective-c
-id multicastDelegate;
+GCDMulticastDelegate <MyPluginDelegate> *multicastDelegate;
+multicastDelegate = (GCDMulticastDelegate <MyPluginDelegate> *)[[GCDMulticastDelegate alloc] init];
 ```
 
-Or you could be more specific, and declare it as an implementation of your protocol:
+Then add methods that allow others to add/remove themselves from the delegate list:
 ```objective-c
-#import "MulticastDelegate.h"
-@protocol YourDelegateProtocol;
+- (void)addDelegate:(id)delegate delegateQueue:(dispatch_queue_t)delegateQueue
+{
+    [multicastDelegate addDelegate:delegate delegateQueue:delegateQueue];
+}
 
-MulticastDelegate <YourDelegateProtocol> *multicastDelegate;
+- (void)removeDelegate:(id)delegate delegateQueue:(dispatch_queue_t)delegateQueue
+{
+    [multicastDelegate removeDelegate:delegate delegateQueue:delegateQueue];
+}
 ```
+_(The above methods are automatically implemented for you if you're extending XMPPModule.)_
+
+When you want to issue a delegate method, to all the registered delegates, you can simply do this:
+```objective-c
+[multicastDelegate worker:self didFinishSubTask:subtask inDuration:elapsed];
+```
+
+It's that simple. The multicast delegate invoke all the delegates, each on their associated dispatch_queue via a dispatch_async() call.
 
 ## What about return variables?
 
