@@ -83,3 +83,21 @@ More information on these optimizations (and how to use them if you're extending
 
 ## XMPPCoreData plus In-Memory Storage
 
+Did you know that CoreData can be used for in-memory-only storage? It doesn't have to written to disk.
+
+So if you're thinking, "Right now my application doesn't require a database. The amount of data I'm handling can easily be stored in memory. And when it grows in the next version... well I'll cross that bridge when I get there." You're in luck. You can setup core data to use an InMemoryStore now, and benefit from the pure speed now. And if you dataset grows in the future, and you need to move to an on-disk database, you can essentially flip a switch.
+
+This is supported by XMPPCoreDataStorage. Just use whichever init method suites your needs:
+
+```objective-c
+/**
+ * Initializes a core data storage instance, backed by SQLite, with the given database store filename.
+ * [...]
+**/
+- (id)initWithDatabaseFilename:(NSString *)databaseFileName;
+
+/**
+ * Initializes a core data storage instance, backed by an in-memory store.
+**/
+- (id)initWithInMemoryStore;
+```
