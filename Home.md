@@ -1,3 +1,4 @@
+## Beginner
 
 <table>
   <tr>
@@ -16,6 +17,11 @@
     <td>[[IntroToFramework]]</td>
     <td>An overview of the various components in XMPPFramework.</td>
   </tr>
+</table>
+
+## Intermediate
+
+<table>
   <tr>
     <td>[[FacebookChatHowTo]]</td>
     <td>How-to implement Facebook Chat.</td>
@@ -28,13 +34,27 @@
     <td>[[MulticastDelegate]]</td>
     <td>What is MulticastDelegate? Why is it used?</td>
   </tr>
+</table>
+
+## Advanced
+
+<table>
+  <tr>
+    <td>[[XMPP_CoreData]]</td>
+    <td>Core Data (optional) usage within the framework.</td>
+  </tr>
   <tr>
     <td>[[Threading]]</td>
     <td>Threading architecture & thread safety.</td>
   </tr>
+</table>
+
+## Other
+
+<table>
   <tr>
     <td>[[WhatsNewInV3]]</td>
-    <td>What's new in version 3 of XMPP Framework.</td>
+    <td>What's new in version 3 of XMPP Framework. (historical)</td>
   </tr>
   <tr>
     <td>[[ThirdPartyCode]]</td>
