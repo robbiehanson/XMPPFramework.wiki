@@ -64,3 +64,22 @@ If you use the mainThreadManagedObjectContext, all this change notification, and
 
 ## XMPPCoreData Disk IO Optimizations
 
+Using SQLite as the data storage mechanism makes a lot of sense. You can store a lot of data without using up lots of memory (critical for apps running on mobile devices). You can persist data between app launches, possibly reducing the amount of data you have to fetch over the network everytime. And we all know SQLite is incredibly fast and efficient. But ultimately storing anything to the disk means... writing to the disk. And writing to the disk is many many times slower than other in-memory operations, so it can be a bottleneck. How does XMPPCoreDataStorage help optimize this automatically?
+
+There are multiple considerations for the design of XMPPCoreDataStorage (the base class for all core data storage implementations within the xmpp framework):
+
+* The class should consolidate multiple changes into a single write
+* The class cannot delay writes too long, or it risks delaying propagation events to other threads such as the main thread.
+* The class cannot allow the in-memory change-set to grow too big, or it risks growing the memory footprint exceedingly large.
+* The class should have some clue as to what operations it needs to do next. This way it won't delay upcoming tasks since it can delay disk IO til after immediate requests have been satisfied.
+
+The XMPPCoreDataStorage architecture meets all these needs via several clever optimizations.
+
+First, the storage module runs in its own dedicated GCD queue. This is needed to serialize access to the thread-unsafe NSManagedObjectContext. But it's also used to serialize all incoming requests, either from the xmpp stream, or from your application asking for something. Before a request is added to the queue, an internal "pendingRequests" integer gets atomically incremented. And after the request is processed, the "pendingRequests" integer gets decremented. This way the storage module knows if there are other pending requests that it needs to process. Thus it may delay an expensive write operation to first handle an incoming change from the xmpp stream. Further, it can use this information to flush changes as soon as possible. If a small change is processed by the storage module, and there aren't any other pending requests, it can immediately flush changes without delaying any pending requests. Thus the architecture allows it to optimize a burst of changes from the stream, as well as the single-change scenario. 
+
+In addition to this it monitors the "length of the change-set". That is, the number of changed objects that have changed, and need to be saved to disk. There is a public property named "saveThreshold" that is used to trigger a save if the list gets too long. This prevents the memory footprint from growing exceedingly large. So, for example, if one's roster contains thousands of people, the storage module might automatically split this into 2 separate save operations so your app doesn't crash.
+
+More information on these optimizations (and how to use them if you're extending XMPPCoreDataStorage) can be found in the XMPPCoreDataStorageProtected header file.
+
+## XMPPCoreData plus In-Memory Storage
+
