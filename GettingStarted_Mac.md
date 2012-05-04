@@ -33,8 +33,6 @@ The second dependency is [CocoaAsyncSocket](http://code.google.com/p/cocoaasyncs
 
 Copy Vendor/CocoaAsyncSocket into your project, and add to your Xcode project.
 
-This dependency uses Manual Retain/Release, unlike the rest of the framework. (*In Xcode 4, go to Target -\> Build Phases -\> Compile Sources, double-clic GCDAsyncSocket.m, and add -fno-objc-arc to the compiler flags*)
-
 This dependency requires you to add Apple's Security framework to your project. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select Security.framework from drop down list*)
 
 Ensure your project compiles.
