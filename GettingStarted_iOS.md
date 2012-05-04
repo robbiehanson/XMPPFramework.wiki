@@ -36,8 +36,6 @@ The second dependency is [CocoaAsyncSocket](http://code.google.com/p/cocoaasyncs
 (_You don't need to separately clone CocoaAsyncSocket. It's included in the Vendor folder when you clone XMPPFramework._)
 Copy Vendor/CocoaAsyncSocket into your project, and add to your Xcode project.
 
-This dependency uses Manual Retain/Release, unlike the rest of the framework. (*In Xcode 4, go to Target -\> Build Phases -\> Compile Sources, double-clic GCDAsyncSocket.m, and add -fno-objc-arc to the compiler flags*)
-
 This dependency requires you to add Apple's CFNetwork framework to your project. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select CFNetwork from drop down list*)
 
 This dependency also requires Apple's Security framework. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select Security from drop down list*)
