@@ -174,7 +174,7 @@ Second is the technical question: How do I implement it?
 
 Each "node" in the GCDMulticastDelegate list contains both a delegate and the associated dispatch_queue that the delegate is to be invoked on. So we iterate through the list, but... we don't want to dispatch_sync or otherwise block our queue. Why not?
 
-We're running in **dispatch\_queue\_a**, while the delegate is running in **dispatch\_queue\_b**. So if we block via something like dispatch_sync(dispatch_block_b, block), and dispatch_block_b is blocking on us (maybe by accessing some property of ours), we get a **deadlock**.
+We're running in **dispatch\_queue\_a**, while the delegate is running in **dispatch\_queue\_b**. So if we block via something like dispatch_sync(dispatch_queue_b, block), and dispatch_queue_b is blocking on us (maybe by accessing some property of ours), we get a **deadlock**.
 
 The code sample below are a little more complex than the typical one-liner for delegate methods without a return type. But in return for the additional complexity, we get massive parallelization throughout the framework. (And return variables aren't very common.)
 
