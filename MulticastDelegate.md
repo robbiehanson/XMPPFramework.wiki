@@ -176,7 +176,7 @@ Each "node" in the GCDMulticastDelegate list contains both a delegate and the as
 
 We're running in **dispatch\_queue\_a**, while the delegate is running in **dispatch\_queue\_b**. So if we block via something like dispatch_sync(dispatch_queue_b, block), and dispatch_queue_b is blocking on us (maybe by accessing some property of ours), we get a **deadlock**.
 
-The code sample below are a little more complex than the typical one-liner for delegate methods without a return type. But in return for the additional complexity, we get massive parallelization throughout the framework. (And return variables aren't very common.)
+The code sample below is a little more complex than the typical one-liner for delegate methods without a return type. But in return for the additional complexity, we get massive parallelization throughout the framework. (And return variables aren't very common.)
 
 ### Implementing the multicast delegate return pattern
 
