@@ -90,7 +90,7 @@ If you do not do this, XMPPFramework will not be functional.
 
 In some cases, you may need to also add the file libxml2 by clicking on your target->build phases-> link binary with libraries -> click on the "+" sign -> libxml2.2.7.3dylib
 
-
+When you see mach linker errors, make sure you have added the security framework (which is not mentioned in the tutorial).
 
 ## Extensions
 
@@ -104,6 +104,8 @@ Then one can deduce that they'll need to add the SystemConfiguration framework t
 ## Automatic Reference Counting (ARC)
 
 The latest versions of XMPPFramework use ARC. If you're not using ARC in your project, learn how to properly flag the XMPPFramework files as ARC in your Xcode project on the [[ARC]] page.
+
+If still ARC-related issues persist, make sure you removed the Facebook integration.
 
 ## Questions
 
