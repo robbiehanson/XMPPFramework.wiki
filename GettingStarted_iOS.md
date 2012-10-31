@@ -53,7 +53,7 @@ KissXML uses libxml2 internally. Follow these [detailed instructions](https://gi
 
 ## Step 5
 
-The fourth and final dependency is libidn. This library comes pre-installed on iOS. Add the following files to your project, and add to your Xcode project:
+The fourth and final dependency is libidn. Add the following files to your project, and add to your Xcode project:
 
 -   Vendor/libidn/idn-int.h
 -   Vendor/libidn/stringprep.h
