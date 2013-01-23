@@ -16,13 +16,13 @@ _(We are moving towards a more structured repository with tagging. But bear with
 
 ## Step 2
 
-The framework has several dependencies. The dependencies are all located within the Vendor folder. We are going to walk through each dependency step-by-step, ensuring your project complies at the end of each step.
+The framework has several dependencies. The dependencies are located within the Vendor folder (except one, libidn for MacOS, which is discussed below). We are going to walk through each dependency step-by-step, ensuring your project complies at the end of each step.
 
 The first dependency is [CocoaLumberjack](https://github.com/robbiehanson/CocoaLumberjack). This is the logging framework used throughout the project.<br/>
 <br/>
 _(More information about this logging framework can be found on the [[Intro to XMPPFramework | IntroToFramework]] page. Plus there is a ton of documentation available on Lumberjack's project page.)_
 
-Copy Vendor/CocoaLumberjack into your project, and add to your Xcode project.
+Copy Vendor/CocoaLumberjack into your project, and add to your Xcode project. In this step and each that follows, choose **Create Groups for any added folders**, which will automatically add the .m files to the targets you select.
 
 Lumberjack doesn't have any sub-dependencies or special required frameworks.
 Ensure your project compiles.
@@ -57,15 +57,28 @@ Ensure your project compiles.
 
 ## Step 5
 
-The fourth and final dependency is libidn. Add the following files to your project, and add to your Xcode project:
+The fourth and final dependency is libidn. The repository contains a static library (libidn.a), a fat binary which includes several architectures, though not x86_64. For a 64-bit build, you instead need to fetch and compile the library yourself.
+
+From your project directory:
+
+    mkdir libidn
+    cd libidn
+    curl -O http://ftp.gnu.org/gnu/libidn/libidn-1.25.tar.gz
+    tar xzvf libidn-1.25.tar.gz
+    cd libidn-1.25
+    ./configure && make
+    cd ..
+    mkdir x86_64
+    cp libidn-1.25/lib/.libs/libidn.a x86_64/
+    rm -rf libidn-1.25/
+
+Then add these files to your Xcode project:
 
 -   Vendor/libidn/idn-int.h
 -   Vendor/libidn/stringprep.h
--   Vendor/libidn/libidn.a
+-   libidn/x86_64/libidn.a (the one you just build)
 
-The last file listed above (libidn.a) is a static library, compiled as a fat binary including many architectures (x86*64, i386, ppc, armv6, armv7). As a result, it is a rather large file (1.3 MB). But fear not! The compiler will extract only those architectures it needs. Additionally it will extract only the portions of the library that get used, which in our case is only tiny portion of the entire library. In other words, this library won't add any significant size to your application!
-
-Note: The source code for libidn is included in the project. (libidn-1.15.tar.gz) Obviously you should NOT add this to your project.
+Obviously, do not add libidn-1.25.tar.gz to your project.
 
 Ensure your project compiles.
 
