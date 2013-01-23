@@ -73,6 +73,7 @@ Ensure your project compiles.
 
 Add the following folders to your project, and add to your Xcode project:
 
+-   Authentication
 -   Categories
 -   Core
 -   Utilities
