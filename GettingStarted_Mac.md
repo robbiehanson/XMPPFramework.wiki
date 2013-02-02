@@ -22,7 +22,7 @@ The first dependency is [CocoaLumberjack](https://github.com/robbiehanson/CocoaL
 <br/>
 _(More information about this logging framework can be found on the [[Intro to XMPPFramework | IntroToFramework]] page. Plus there is a ton of documentation available on Lumberjack's project page.)_
 
-Copy Vendor/CocoaLumberjack into your project, and add to your Xcode project. In this step and each that follows, choose **Create Groups for any added folders**, which will automatically add the .m files to the targets you select.
+Copy Vendor/CocoaLumberjack into your project, and add to your Xcode project. In this step and each that follows, choose **Create Groups for any added folders**, which automatically adds the .m files to the targets you have selected.
 
 Lumberjack doesn't have any sub-dependencies or special required frameworks.
 Ensure your project compiles.
