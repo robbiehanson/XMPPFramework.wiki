@@ -76,7 +76,7 @@ Then add these files to your Xcode project:
 
 -   Vendor/libidn/idn-int.h
 -   Vendor/libidn/stringprep.h
--   libidn/x86_64/libidn.a (the one you just build)
+-   ../libidn/x86_64/libidn.a (the one you just built – look for it at the root of your project)
 
 Obviously, do not add libidn-1.25.tar.gz to your project.
 
