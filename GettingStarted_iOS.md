@@ -18,7 +18,7 @@ _(We are moving towards a more structured repository with tagging. But bear with
 
 The framework has several dependencies. You do NOT have to git clone them separately. They are all included when you clone XMPPFramework, within the Vendor folder. We are going to walk through each dependency step-by-step, ensuring your project complies at the end of each step.
 
-The first dependency is [CocoaLumberjack](https://github.com/robbiehanson/CocoaLumberjack). This is the logging framework used throughout the project.<br/>
+The first dependency is [**CocoaLumberjack**](https://github.com/robbiehanson/CocoaLumberjack). This is the logging framework used throughout the project.<br/>
 <br/>
 _(More information about this logging framework can be found on the [[Intro to XMPPFramework | IntroToFramework]] page. Plus there is a ton of documentation available on Lumberjack's project page.)_
 
@@ -31,29 +31,29 @@ Ensure your project compiles.
 
 ## Step 3
 
-The second dependency is [CocoaAsyncSocket](http://code.google.com/p/cocoaasyncsocket/). This is the low-level networking code used by the framework.
+The second dependency is [**CocoaAsyncSocket**](http://code.google.com/p/cocoaasyncsocket/). This is the low-level networking code used by the framework.
 
 (_You don't need to separately clone CocoaAsyncSocket. It's included in the Vendor folder when you clone XMPPFramework._)
 Copy Vendor/CocoaAsyncSocket into your project, and add to your Xcode project.
 
-This dependency requires you to add Apple's CFNetwork framework to your project. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select CFNetwork from drop down list*)
+This dependency requires you to add Apple's **CFNetwork framework** to your project. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select CFNetwork from drop down list*)
 
-This dependency also requires Apple's Security framework. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select Security from drop down list*)
+This dependency also requires Apple's **Security framework**. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select Security from drop down list*)
 
 Ensure your project compiles.
 
 ## Step 4
 
-The third dependency is [KissXML](https://github.com/robbiehanson/KissXML). Since Apple did not include the NSXML classes in iOS (NSXMLDocument, NSXMLElement, NSXMLNode), we use KissXML as a drop in replacement.
+The third dependency is [**KissXML**](https://github.com/robbiehanson/KissXML). Since Apple did not include the NSXML classes in iOS (NSXMLDocument, NSXMLElement, NSXMLNode), we use KissXML as a drop in replacement.
 
 (_You don't need to separately clone KissXML. It's included in the Vendor folder when you clone XMPPFramework._)
 Copy Vendor/KissXML into your project, and add to your Xcode project.
 
-KissXML uses libxml2 internally. Follow these [detailed instructions](https://github.com/robbiehanson/KissXML/wiki/GettingStarted) (with pictures) explaining how to properly add libxml2 to your Xcode project. After you have done so, ensure your project compiles.
+KissXML uses **libxml2** internally. Follow these [detailed instructions](https://github.com/robbiehanson/KissXML/wiki/GettingStarted) (with pictures) explaining how to properly add libxml2 to your Xcode project. After you have done so, ensure your project compiles.
 
 ## Step 5
 
-The fourth and final dependency is libidn. Add the following files to your project, and add to your Xcode project:
+The fourth and final dependency is **libidn**. Add the following files to your project, and add to your Xcode project:
 
 -   Vendor/libidn/idn-int.h
 -   Vendor/libidn/stringprep.h
@@ -74,7 +74,7 @@ Add the following folders to your project, and add to your Xcode project:
 -   Core
 -   Utilities
 
-In addition, add libresolv.dylib to your Xcode project. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select libresolv.dylib from drop down list*)
+In addition, add **libresolv.dylib** to your Xcode project. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select libresolv.dylib from drop down list*)
 
 Ensure your project compiles.
 
