@@ -88,6 +88,8 @@ The fix for this is to make sure that you DID NOT just drag and drop the XMPPFra
 
 If you do not do this, XMPPFramework will not be functional.
 
+In XCode 4.6.1, using iOS SDK 6.1, XMPPFramework was not functional when I imported using folder references. I had to use groups to get things working.
+
 In some cases, you may need to also add the file libxml2 by clicking on your target->build phases-> link binary with libraries -> click on the "+" sign -> libxml2.2.7.3dylib
 
 When you see mach linker errors, make sure you have added the security framework (which is not mentioned in the tutorial).
