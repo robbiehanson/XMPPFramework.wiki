@@ -57,28 +57,15 @@ Ensure your project compiles.
 
 ## Step 5
 
-The fourth and final dependency is libidn. The repository contains a static library (libidn.a), a fat binary which includes several architectures, though not x86_64. For a 64-bit build, you instead need to fetch and compile the library yourself.
+The fourth and final dependency is libidn. Add the following files to your project, and add to your Xcode project:
 
-From your project directory:
+Vendor/libidn/idn-int.h
+Vendor/libidn/stringprep.h
+Vendor/libidn/libidn.a
 
-    mkdir libidn
-    cd libidn
-    curl -O http://ftp.gnu.org/gnu/libidn/libidn-1.25.tar.gz
-    tar xzvf libidn-1.25.tar.gz
-    cd libidn-1.25
-    ./configure && make
-    cd ..
-    mkdir x86_64
-    cp libidn-1.25/lib/.libs/libidn.a x86_64/
-    rm -rf libidn-1.25/
+The last file listed above (libidn.a) is a static library, compiled as a fat binary including many architectures (x86*64, i386, ppc, armv6, armv7). As a result, it is a rather large file (1.3 MB). But fear not! The compiler will extract only those architectures it needs. Additionally it will extract only the portions of the library that get used, which in our case is only tiny portion of the entire library. In other words, this library won't add any significant size to your application!
 
-Then add these files to your Xcode project:
-
--   Vendor/libidn/idn-int.h
--   Vendor/libidn/stringprep.h
--   ../libidn/x86_64/libidn.a (the one you just built – look for it at the root of your project)
-
-Obviously, do not add libidn-1.25.tar.gz to your project.
+Note: The source code for libidn is included in the project. (libidn-1.15.tar.gz) Obviously you should NOT add this to your project.
 
 Ensure your project compiles.
 
