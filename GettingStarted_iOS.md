@@ -74,7 +74,7 @@ Add the following folders to your project, and add to your Xcode project:
 -   Core
 -   Utilities
 
-In addition, add **libresolv.dylib** to your Xcode project. (*In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select libresolv.dylib from drop down list*)
+In addition, add **libresolv.dylib** to your Xcode project. *(In Xcode 4, go to Target -\> Build Phases -\> Link Binary With Libraries -\> + -\> Select libresolv.dylib from drop down list)*
 
 Ensure your project compiles.
 
