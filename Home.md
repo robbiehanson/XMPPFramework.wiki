@@ -23,7 +23,7 @@
 
 <table>
   <tr>
-    <td>[[Supported XEPs]]</td>
+    <td>[[XEPs]]</td>
     <td>XEPs Supported By the XMPPFramework.</td>
   </tr>
   <tr>
