@@ -23,6 +23,10 @@
 
 <table>
   <tr>
+    <td>[[Supported XEPs]]</td>
+    <td>XEPs Supported By the XMPPFramework.</td>
+  </tr>
+  <tr>
     <td>[[FacebookChatHowTo]]</td>
     <td>How-to implement Facebook Chat.</td>
   </tr>
