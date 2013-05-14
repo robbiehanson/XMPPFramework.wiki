@@ -18,6 +18,7 @@
 * [XEP-0115: Entity Capabilities](http://xmpp.org/extensions/xep-0115.html)
 * [XEP-0153: vCard-Based Avatars](http://xmpp.org/extensions/xep-0153.html)
 * [XEP-0172: User Nickname](http://xmpp.org/extensions/xep-0172.html)
+* [XEP-0174: Serverless Messaging](http://xmpp.org/extensions/xep-0174.html)
 * [XEP-0184: Message Delivery Receipts](http://xmpp.org/extensions/xep-0184.html)
 * [XEP-0199: XMPP Ping](http://xmpp.org/extensions/xep-0199.html)
 * [XEP-0202: Entity Time](http://xmpp.org/extensions/xep-0202.html)
