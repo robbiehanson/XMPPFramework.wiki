@@ -36,4 +36,4 @@
 ##XMPPFramework Supported Proprietary XEPs
 
 * [Google Shared Status](https://developers.google.com/talk/jep_extensions/shared_status)
-* [System Inactivity Monitor] - for auto-idle support and more.
+* System Inactivity Monitor - for auto-idle support and more.
