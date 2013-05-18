@@ -12,6 +12,7 @@
 * [XEP-0059: Result Set Management](http://xmpp.org/extensions/xep-0059.html)
 * [XEP-0060: Publish-Subscribe](http://xmpp.org/extensions/xep-0060.html)
 * [XEP-0065: SOCKS5 Bytestreams](http://xmpp.org/extensions/xep-0065.html)
+* [XEP-0066: Out of Band Data](http://xmpp.org/extensions/xep-0066.html)
 * [XEP-0082: XMPP Date and Time Profiles](http://xmpp.org/extensions/xep-0082.html)
 * [XEP-0085: Chat State Notifications](http://xmpp.org/extensions/xep-0085.html)
 * [XEP-0100: Gateway Interaction](http://xmpp.org/extensions/xep-0100.html)
