@@ -48,15 +48,15 @@ The XMPPParser is an internal class used by XMPPStream. You can probably take a 
 
 XMPPJID provides an immutable JID (Jabber Identifier) implementation. It supports parsing of JID&#39;s, and extracting various parts of the JID in various forms. It conforms to the NSCopying protocol so that JID&#39;s may be used as keys in NSDictionary. It even conforms to the NSCoding protocol.
 
-XMPPElement is the base class for the 3 primary XMPP elements: XMPPIQ, XMPPMessage &amp; XMPPPresence. XMPPElement extends NSXMLElement, so you have the entire NSXML foundation with which to inspect any xml element. This is discussed in more detail in the section [Elements: IQ, Message, &amp; Presence](#elements).
+XMPPElement is the base class for the 3 primary XMPP elements: XMPPIQ, XMPPMessage &amp; XMPPPresence. XMPPElement extends NSXMLElement, so you have the entire NSXML foundation with which to inspect any xml element. This is discussed in more detail in the section [Elements: IQ, Message, &amp; Presence](IntroToFramework#elements-iq-message--presence).
 
 XMPPModule provides the foundation class for optional pluggable extensions. If you are writing your own application specific (proprietary) code, you will likely just create your own class and register to receive delegate invocations. However, if you are implementing a standard XEP, or you want your application specific extensions to be pluggable, then you&#39;ll be building atop XMPPModule. Modules are discussed in more detail below.
 
-XMPPLogging provides a very fast, powerful and flexible logging framework. It is discussed in the [XMPP Logging](#logging) section.
+XMPPLogging provides a very fast, powerful and flexible logging framework. It is discussed in the [XMPP Logging](IntroToFramework#xmpp-logging) section.
 
 XMPPInternal is just internal stuff related to the core and various advanced low-level extensions.
 
-## Elements: IQ, Message, &amp; Presence {#elements}
+## Elements: IQ, Message, &amp; Presence
 
 XMPPElement extends NSXMLElement, so you have the entire NSXML foundation with which to inspect any xml element.
 
@@ -176,7 +176,7 @@ After all the connection handshaking has completed, the xmppStreamDidConnect: de
 }
 ```
 
-## XMPP Logging {#logging}
+## XMPP Logging
 
 There were several goals for logging throughout the xmpp framework:
 
