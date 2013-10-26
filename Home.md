@@ -51,6 +51,10 @@
     <td>[[Threading]]</td>
     <td>Threading architecture & thread safety.</td>
   </tr>
+  <tr>
+    <td>[[Security]]</td>
+    <td>TLS/SSL, Certificates etc.</td>
+  </tr>
 </table>
 
 ## Other
