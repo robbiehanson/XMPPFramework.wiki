@@ -1,5 +1,3 @@
-#XEPs
-
 [XMPP Extension Protocols](http://xmpp.org/xmpp-protocols/xmpp-extensions/) (XEPs) are standardized extensions to the Extensible Messaging and Presence Protocol (XMPP).
 
 ##XMPPFramework Supported XEPs
@@ -15,6 +13,7 @@
 * [XEP-0066: Out of Band Data](http://xmpp.org/extensions/xep-0066.html)
 * [XEP-0082: XMPP Date and Time Profiles](http://xmpp.org/extensions/xep-0082.html)
 * [XEP-0085: Chat State Notifications](http://xmpp.org/extensions/xep-0085.html)
+* [XEP-0092: Software Version](http://xmpp.org/extensions/xep-0092.html)
 * [XEP-0100: Gateway Interaction](http://xmpp.org/extensions/xep-0100.html)
 * [XEP-0106: JID Escaping](http://xmpp.org/extensions/xep-0106.html)
 * [XEP-0115: Entity Capabilities](http://xmpp.org/extensions/xep-0115.html)
