@@ -73,3 +73,6 @@
     <td>If you prefer to compile your own version of libidn.</td>
   </tr>
 </table>
+
+<br/><br/>
+Can't find the answer to your question in any of the [wiki](https://github.com/robbiehanson/XMPPFramework/wiki) articles? Try the **[mailing list](http://groups.google.com/group/xmppframework)**.
