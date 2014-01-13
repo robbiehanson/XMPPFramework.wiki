@@ -1,3 +1,5 @@
+NEW : There is a full **[[eBook]]** on the XMPP Framework !
+
 ## Beginner
 
 <table>
