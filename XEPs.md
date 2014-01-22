@@ -28,6 +28,7 @@
 * [XEP-0224: Attention](http://xmpp.org/extensions/xep-0224.html)
 * [XEP-0297: Stanza Forwarding](http://xmpp.org/extensions/xep-0297.html)
 * [XEP-0308: Last Message Correction](http://xmpp.org/extensions/xep-0308.html)
+* [XEP-0335: JSON Containers](http://xmpp.org/extensions/xep-0335.html)
 
 ##XMPPFramework Partially Supported XEPs
 
