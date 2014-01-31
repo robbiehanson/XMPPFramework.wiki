@@ -135,7 +135,7 @@ There are a number of extensions that ship with the framework, and of course, yo
 
 As an example, we&#39;ll plug-in the XMPPReconnect module to our stream:
 ```objective-c
-xmppReconnect = [[XMPPReconnect alloc] init];
+xmppReconnect = [ [XMPPReconnect alloc] init];
 
 // Optional configuration of xmppReconnect could go here.
 // The defaults are fine for our purposes.
