@@ -1,9 +1,9 @@
 ##TLS/SSL
 
-The XMPPStream automatically uses TLS if it is required by a XMPP Server. To auto start TLS regardless of whether it is optional or required by a XMPP server, set the `autoStartTLS` property on `XMPPStream` to `YES`
+The XMPPStream automatically uses TLS if it is required by a XMPP Server. To start TLS regardless of whether it is optional or required by a XMPP server, set the `startTLSPolicy` property on `XMPPStream` to `XMPPStreamStartTLSPolicyRequired`
 
 ```objc
-xmppStream.autoStartTLS = YES;
+xmppStream.startTLSPolicy = XMPPStreamStartTLSPolicyRequired;
 ```
 
 ##Security Settings
