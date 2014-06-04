@@ -240,7 +240,7 @@ Recall that the goal of all this logging is to put **YOU** in control of what ge
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
-    [DDLog addLogger:[DDTTYLogger sharedInstance]];
+    [DDLog addLogger:[DDTTYLogger sharedInstance] withLogLevel:XMPP_LOG_FLAG_SEND_RECV];
     
     // All your other code...
 }
