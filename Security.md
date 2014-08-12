@@ -13,15 +13,16 @@ Immediately prior to the stream being secured via TLS/SSL the `xmppStream:willSe
 ```objc
 - (void)xmppStream:(XMPPStream *)sender willSecureWithSettings:(NSMutableDictionary *)settings
 {
-  [settings setObject:@(YES) forKey:GCDAsyncSocketManuallyEvaluateTrust];
+  settings[GCDAsyncSocketManuallyEvaluateTrust] = @(YES);
 }
 ```
 
 Then in the delegate method `xmppStream:didReceiveTrust:completionHandler:`, you can use `SecTrustEvaluate` (and related functions) to properly validate the peer.
 
 ```objc
-- (void)xmppStream:(XMPPStream *)sender didReceiveTrust:(SecTrustRef)trust
-                                      completionHandler:(void (^)(BOOL shouldTrustPeer))completionHandler
+- (void)xmppStream:(XMPPStream *)sender 
+   didReceiveTrust:(SecTrustRef)trust
+ completionHandler:(void (^)(BOOL shouldTrustPeer))completionHandler
 {
   completionHandler(YES);
 }
