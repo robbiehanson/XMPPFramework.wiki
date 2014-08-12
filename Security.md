@@ -8,43 +8,22 @@ xmppStream.startTLSPolicy = XMPPStreamStartTLSPolicyRequired;
 
 ##Security Settings
 
-Immediately prior to the stream being secured via TLS/SSL the `xmppStream:willSecureWithSettings:` method is called, within this method you can configure the following Stream Security Settings:
-
-```objc
-kCFStreamSSLLevel
-kCFStreamSSLAllowsExpiredCertificates
-kCFStreamSSLAllowsExpiredRoots
-kCFStreamSSLAllowsAnyRoot
-kCFStreamSSLValidatesCertificateChain
-kCFStreamSSLPeerName
-kCFStreamSSLCertificates
-```
-and the following GCDAsyncSocket Security Settings:
-
-```objc
-GCDAsyncSocketSSLCipherSuites
-GCDAsyncSocketSSLDiffieHellmanParameters
-GCDAsyncSocketSSLClientSideAuthentication
-```
-
-###Self Signed Certificates
-
-To allow Self Signed Certificates, set the `kCFStreamSSLAllowsAnyRoot` setting to `@YES`:
+Immediately prior to the stream being secured via TLS/SSL the `xmppStream:willSecureWithSettings:` method is called, to manually evaluate the connection `GCDAsyncSocketManuallyEvaluateTrust` must be added to the settings with a value of `@(YES)`
 
 ```objc
 - (void)xmppStream:(XMPPStream *)sender willSecureWithSettings:(NSMutableDictionary *)settings
 {
-    [settings setObject:@YES forKey:(NSString *)kCFStreamSSLAllowsAnyRoot];
+  [settings setObject:@(YES) forKey:GCDAsyncSocketManuallyEvaluateTrust];
 }
 ```
 
-###Host Name Mismatch
-To allow certificates with a Host Name Mismatch, set the `kCFStreamSSLPeerName` setting to `[NSNull null]`:
+Then in the delegate method `xmppStream:didReceiveTrust:completionHandler:`, you can use `SecTrustEvaluate` (and related functions) to properly validate the peer.
 
 ```objc
-- (void)xmppStream:(XMPPStream *)sender willSecureWithSettings:(NSMutableDictionary *)settings
+- (void)xmppStream:(XMPPStream *)sender didReceiveTrust:(SecTrustRef)trust
+                                      completionHandler:(void (^)(BOOL shouldTrustPeer))completionHandler
 {
-    [settings setObject:[NSNull null] forKey:(NSString *)kCFStreamSSLPeerName];
+  completionHandler(YES);
 }
 ```
 
