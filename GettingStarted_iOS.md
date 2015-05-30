@@ -1,4 +1,8 @@
-Getting started using XMPPFramework on iOS
+##Getting started using XMPPFramework on iOS
+
+Here is a [post on StackOverflow](http://stackoverflow.com/a/30543948/938380) describing how to install this framework manually nowadays. (XMPPFramework 3.6.4 and Xcode 6)
+
+### ==== Following content is the OLD WIKI ====
 
 ## Introduction
 
