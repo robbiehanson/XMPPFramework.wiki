@@ -30,6 +30,7 @@
 * [XEP-0308: Last Message Correction](http://xmpp.org/extensions/xep-0308.html)
 * [XEP-0333: Chat Markers](http://xmpp.org/extensions/xep-0333.html)
 * [XEP-0335: JSON Containers](http://xmpp.org/extensions/xep-0335.html)
+* [XEP-0357: Push Notifications](http://xmpp.org/extensions/xep-0357.html)
 
 ##XMPPFramework Partially Supported XEPs
 
