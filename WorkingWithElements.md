@@ -66,4 +66,4 @@ So with categories, you can add any methods you want to the element subclasses, 
 
 ### Side Note:
 
-The XMPP Framework was developed before the iPhone SDK was even released. When Apple released the iPhone SDK they decided not to include NSXMLElement and NSXMLNode. This means the iPhone didn't include any simple objective-c libraries for working with XML DOM. [KissXML](http://code.google.com/p/kissxml/) was created as a drop-in replacement. So you can still refer to the NSXML documentation, and the API should be exactly the same, and the methods should work exactly the same.
+The XMPP Framework was developed before the iPhone SDK was even released. When Apple released the iPhone SDK they decided not to include NSXMLElement and NSXMLNode. This means the iPhone didn't include any simple objective-c libraries for working with XML DOM. [KissXML](https://github.com/robbiehanson/KissXML) was created as a drop-in replacement. So you can still refer to the NSXML documentation, and the API should be exactly the same, and the methods should work exactly the same.
