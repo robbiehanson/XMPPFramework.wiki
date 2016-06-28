@@ -28,9 +28,11 @@
 * [XEP-0224: Attention](http://xmpp.org/extensions/xep-0224.html)
 * [XEP-0297: Stanza Forwarding](http://xmpp.org/extensions/xep-0297.html)
 * [XEP-0308: Last Message Correction](http://xmpp.org/extensions/xep-0308.html)
+* [XEP-0313: Message Archive Management](http://xmpp.org/extensions/xep-0313.html)
 * [XEP-0333: Chat Markers](http://xmpp.org/extensions/xep-0333.html)
 * [XEP-0335: JSON Containers](http://xmpp.org/extensions/xep-0335.html)
 * [XEP-0357: Push Notifications](http://xmpp.org/extensions/xep-0357.html)
+* [XEP-0363: HTTP File Upload](http://xmpp.org/extensions/xep-0363.html)
 
 ##XMPPFramework Partially Supported XEPs
 
