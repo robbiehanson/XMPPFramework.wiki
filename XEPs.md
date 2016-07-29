@@ -33,6 +33,7 @@
 * [XEP-0335: JSON Containers](http://xmpp.org/extensions/xep-0335.html)
 * [XEP-0357: Push Notifications](http://xmpp.org/extensions/xep-0357.html)
 * [XEP-0363: HTTP File Upload](http://xmpp.org/extensions/xep-0363.html)
+* [XEP-xxxx: Multi-User Chat Light](http://mongooseim.readthedocs.io/en/latest/open-extensions/xeps/xep-muc-light.html)
 
 ##XMPPFramework Partially Supported XEPs
 
