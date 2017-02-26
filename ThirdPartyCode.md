@@ -1,14 +1,14 @@
 The XMPP Framework relies on several 3rd party libraries
 
-All networking code relies on the [CocoaAsyncSocket](http://code.google.com/p/cocoaasyncsocket/) project. The project code is released under public domain.
+All networking code relies on the [CocoaAsyncSocket](https://github.com/robbiehanson/CocoaAsyncSocket/) project. The project code is released under public domain.
 
-Logging uses the powerful and fast [CocoaLumberjack](https://github.com/robbiehanson/CocoaLumberjack) project. It is released under a BSD license.
+Logging uses the powerful and fast [CocoaLumberjack](https://github.com/CocoaLumberjack/CocoaLumberjack) project. It is released under a BSD license.
 
-In order to comply with the XMPP RFC, the framework uses the open source [libidn](http://www.gnu.org/software/libidn/) project. This gives proper stringprep as outlined in RFC 3920.
+In order to comply with the XMPP RFC, the framework uses the open source [libidn](https://www.gnu.org/software/libidn/) project. This gives proper stringprep as outlined in RFC 3920.
 
 #### iOS Only
 
-In order to provide a replacement for NSXML, the [KissXML](http://code.google.com/p/kissxml/) library is used. It is released under a BSD license.
+In order to provide a replacement for NSXML, the [KissXML](https://github.com/robbiehanson/KissXML) library is used. It is released under a BSD license.
 
 #### Versions prior to V3
 
