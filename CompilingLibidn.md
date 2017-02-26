@@ -1,4 +1,8 @@
-How to compile libidn for the iPhone and OS X.
+
+~~How to compile libidn for the iPhone and OS X.~~
+
+The project now uses [libidn.framework](https://github.com/chrisballinger/libidn-framework).
+
 
 ## Introduction
 
