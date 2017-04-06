@@ -26,6 +26,7 @@
 * [XEP-0203: Delayed Delivery](https://xmpp.org/extensions/xep-0203.html)
 * [XEP-0223: Persistent Storage of Private Data via PubSub](https://xmpp.org/extensions/xep-0223.html)
 * [XEP-0224: Attention](https://xmpp.org/extensions/xep-0224.html)
+* [XEP-0280: Message Carbons](https://xmpp.org/extensions/xep-0280.html)
 * [XEP-0297: Stanza Forwarding](https://xmpp.org/extensions/xep-0297.html)
 * [XEP-0308: Last Message Correction](https://xmpp.org/extensions/xep-0308.html)
 * [XEP-0313: Message Archive Management](https://xmpp.org/extensions/xep-0313.html)
