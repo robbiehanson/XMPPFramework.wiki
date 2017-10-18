@@ -1,6 +1,6 @@
 [XMPP Extension Protocols](https://xmpp.org/xmpp-protocols/xmpp-extensions/) (XEPs) are standardized extensions to the Extensible Messaging and Presence Protocol (XMPP).
 
-##XMPPFramework Supported XEPs
+## XMPPFramework Supported XEPs
 
 * [XEP-0009: Jabber-RPC](https://xmpp.org/extensions/xep-0009.html)
 * [XEP-0012: Last Activity](https://xmpp.org/extensions/xep-0012.html)
@@ -37,11 +37,11 @@
 * [XEP-0384: OMEMO Encryption](https://xmpp.org/extensions/xep-0384.html)
 * [XEP-xxxx: Multi-User Chat Light](https://mongooseim.readthedocs.io/en/latest/open-extensions/xeps/xep-muc-light.html)
 
-##XMPPFramework Partially Supported XEPs
+## XMPPFramework Partially Supported XEPs
 
 * [XEP-0136: Message Archiving](https://xmpp.org/extensions/xep-0136.html)
 
-##XMPPFramework Supported Proprietary XEPs
+## XMPPFramework Supported Proprietary XEPs
 
 * [Google Shared Status](https://developers.google.com/talk/jep_extensions/shared_status)
 * System Inactivity Monitor - for auto-idle support and more.
