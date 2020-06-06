@@ -1,4 +1,4 @@
-##TLS/SSL
+## TLS/SSL
 
 The XMPPStream automatically uses TLS if it is required by a XMPP Server. To start TLS regardless of whether it is optional or required by a XMPP server, set the `startTLSPolicy` property on `XMPPStream` to `XMPPStreamStartTLSPolicyRequired`
 
@@ -6,7 +6,7 @@ The XMPPStream automatically uses TLS if it is required by a XMPP Server. To sta
 xmppStream.startTLSPolicy = XMPPStreamStartTLSPolicyRequired;
 ```
 
-##Security Settings
+## Security Settings
 
 Immediately prior to the stream being secured via TLS/SSL the `xmppStream:willSecureWithSettings:` method is called, to manually evaluate the connection `GCDAsyncSocketManuallyEvaluateTrust` must be added to the settings with a value of `@(YES)`
 
@@ -28,7 +28,7 @@ Then in the delegate method `xmppStream:didReceiveTrust:completionHandler:`, you
 }
 ```
 
-###Cipher Suites
+### Cipher Suites
 
 __This is an advanced setting, do not set this unless you understand the consequences.__
 
